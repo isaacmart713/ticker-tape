@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPulse: Recording</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>WorkPulse</h1>
+
+  <section id="setup" class="card">
+    <h2>Before you start</h2>
+    <p>Please read what this tool records:</p>
+    <pre id="notice" class="notice">Loading…</pre>
+    <form id="startForm">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Work email <input name="email" type="email" required autocomplete="email"></label>
+      <label class="check"><input type="checkbox" name="webcam"> Also record my webcam (optional)</label>
+      <label class="check"><input type="checkbox" name="consent" required> I have read the notice above and agree to my screen<span id="camWord"></span> being recorded while recording is on.</label>
+      <button type="submit" class="primary">Start recording</button>
+      <p id="setupError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="live" class="card" hidden>
+    <div class="status"><span id="dot" class="dot rec"></span><strong id="statusText">Recording</strong> <span id="elapsed" class="muted"></span></div>
+    <div class="previews">
+      <figure><video id="screenPreview" muted playsinline></video><figcaption>Screen</figcaption></figure>
+      <figure id="camFig" hidden><video id="camPreview" muted playsinline></video><figcaption>Webcam</figcaption></figure>
+    </div>
+    <p class="muted" id="idleNote"></p>
+    <div class="row">
+      <button id="pauseBtn">Pause</button>
+      <button id="stopBtn" class="danger">Stop and finish</button>
+    </div>
+    <p id="liveError" class="error" role="alert"></p>
+    <p class="muted">Keep this tab open while you work. Closing it stops recording.</p>
+  </section>
+
+  <section id="done" class="card" hidden>
+    <h2>Recording stopped</h2>
+    <p>Your session has been saved. You can close this tab or <a href="/">start a new session</a>.</p>
+  </section>
+</main>
+<script src="/agent.js"></script>
+</body>
+</html>

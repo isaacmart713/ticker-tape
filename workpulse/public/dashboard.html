@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPulse: Manager dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>WorkPulse dashboard</h1>
+
+  <section id="login" class="card narrow">
+    <form id="loginForm">
+      <label>Admin token <input name="token" type="password" required></label>
+      <button class="primary">Open dashboard</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="row between">
+      <div class="row">
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+      </div>
+      <span class="muted" id="retention"></span>
+    </div>
+
+    <h2>By employee</h2>
+    <div class="tablewrap"><table id="people">
+      <thead><tr><th>Employee</th><th>Sessions</th><th>Recorded</th><th>Active</th><th>Idle</th><th>Locked</th><th>Paused</th><th>Active rate</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <h2>Sessions</h2>
+    <div class="tablewrap"><table id="sessions">
+      <thead><tr><th>Employee</th><th>Started</th><th>Status</th><th>Recorded</th><th>Active rate</th><th>Webcam</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <section id="detail" class="card" hidden>
+      <div class="row between"><h2 id="dTitle"></h2><button id="dClose">Close</button></div>
+      <div class="previews">
+        <figure><video id="dScreen" controls preload="metadata"></video><figcaption>Screen</figcaption></figure>
+        <figure id="dCamFig"><video id="dCam" controls preload="metadata"></video><figcaption>Webcam</figcaption></figure>
+      </div>
+      <h3>Activity timeline</h3>
+      <div id="timeline" class="timeline"></div>
+      <p class="legend"><span class="sw active"></span>Active <span class="sw idle"></span>Idle <span class="sw locked"></span>Locked <span class="sw paused"></span>Paused <span class="sw unknown"></span>Not measured</p>
+      <h3>Consent record</h3>
+      <dl id="consent" class="kv"></dl>
+      <button id="dDelete" class="danger">Delete this session and its recordings</button>
+    </section>
+  </section>
+</main>
+<script src="/dashboard.js"></script>
+</body>
+</html>

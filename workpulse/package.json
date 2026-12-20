@@ -1,0 +1,12 @@
+{
+  "name": "workpulse",
+  "version": "0.1.0",
+  "description": "Consent-based screen and webcam recording with work-time KPIs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
